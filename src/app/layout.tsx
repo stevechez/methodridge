@@ -13,14 +13,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://methodridge.co"),
   title: "Methodridge | Business Operations & Technology Support",
   description:
     "Practical business support, organized information, and smarter workflows for small businesses and independent professionals.",
   applicationName: "Methodridge",
   openGraph: {
     type: "website",
-    url: "https://methodridge.co",
     siteName: "Methodridge",
     title: "Methodridge | Business Operations & Technology Support",
     description:
@@ -38,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>

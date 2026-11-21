@@ -1,6 +1,6 @@
 export const site = {
   name: "Methodridge",
-  domain: "https://methodridge.co",
+  domain: "",
   email: "hello@methodridge.co",
   emailConfigured: false,
   tagline: "Helping Small Businesses Work Smarter.",
@@ -11,33 +11,33 @@ export const services = [
   {
     number: "01",
     icon: "sheets",
-    title: "Spreadsheets & business data",
-    description:
-      "Turn disorganized information into accurate, useful spreadsheets and reports.",
+    title: "Spreadsheets & Data",
+    description: "Clean, organize and turn your data into useful, easy-to-maintain tools.",
+    accent: "blue",
     deliverables: ["Spreadsheet cleanup", "Business trackers", "Reports & dashboards"],
   },
   {
     number: "02",
     icon: "documents",
-    title: "Documents & business materials",
-    description:
-      "Get polished, consistent business documents without the administrative burden.",
+    title: "Documents & Reports",
+    description: "Professional, consistent and business-ready documents, proposals and reports.",
+    accent: "coral",
     deliverables: ["Proposals & reports", "Reusable templates", "PDF organization"],
   },
   {
     number: "03",
     icon: "workflow",
-    title: "Project & workflow organization",
-    description:
-      "Bring clarity to responsibilities, deadlines, and the work that moves you forward.",
+    title: "Project Organization",
+    description: "Keep work, people and deadlines aligned with simple, practical systems.",
+    accent: "amber",
     deliverables: ["Project trackers", "Workflow documentation", "Status reporting"],
   },
   {
     number: "04",
     icon: "support",
-    title: "Technical support & automation",
-    description:
-      "Make the everyday tools you already use work better, together.",
+    title: "Workflow Automation",
+    description: "Eliminate repetitive tasks and save time with lightweight automation.",
+    accent: "teal",
     deliverables: ["Software troubleshooting", "Simple automations", "Process improvements"],
   },
 ] as const;
