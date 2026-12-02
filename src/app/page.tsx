@@ -1,4 +1,5 @@
 import { pricing, services, site } from "@/lib/site";
+import { MobileNavigation } from "./mobile-navigation";
 
 function Arrow() {
   return <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
@@ -15,9 +16,7 @@ function ServiceIcon({ name }: { name: string }) {
 function HeroIllustration() {
   return (
     <>
-    <svg className="hero-illustration hero-illustration-desktop" viewBox="0 0 720 485" role="img" aria-labelledby="illustration-title illustration-description">
-      <title id="illustration-title">From scattered information to organized operations</title>
-      <desc id="illustration-description">Spreadsheet, document, project, and workflow elements move through Methodridge and become clear, organized business tools.</desc>
+    <svg className="hero-illustration hero-illustration-desktop" viewBox="0 0 720 485" aria-hidden="true">
       <defs>
         <filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="6" floodColor="#173440" floodOpacity=".09" /></filter>
       </defs>
@@ -50,7 +49,7 @@ function HeroIllustration() {
     </svg>
     <svg className="hero-illustration hero-illustration-mobile" viewBox="0 0 360 440" aria-hidden="true">
       <g fill="none" stroke="#d8dfdc" strokeWidth="1.4"><path d="M56 72c8 27 69 25 104 48m70-48c-8 27-69 25-104 48M56 96c10 9 70 19 104 29m70-29c-10 9-70 19-104 29"/><path d="M180 190v31M47 221v15m133-15v15m133-15v15"/><path d="M47 236v120m88-120v120m90-120v120m88-120v120" stroke="#aabbb3"/></g>
-      <g fontFamily="Arial,sans-serif" fontSize="8" fill="#71847c" letterSpacing="1.2"><text x="16" y="20">SCATTERED INPUT</text><text x="16" y="232">WORK, IN GOOD ORDER</text></g>
+      <g className="diagram-labels" fontFamily="Arial,sans-serif" fontSize="8" letterSpacing="1.2"><text x="16" y="20">SCATTERED INPUT</text><text x="16" y="232">WORK, IN GOOD ORDER</text></g>
       <g><rect x="17" y="34" width="77" height="49" rx="4" fill="#fff" stroke="#e3e8e5" transform="rotate(-5 17 34)"/><path d="M29 49h49M29 58h17m6 0h27M29 68h42" stroke="#72a8d7" strokeWidth="1.7"/><rect x="266" y="34" width="77" height="49" rx="4" fill="#fff" stroke="#e3e8e5" transform="rotate(5 266 34)"/><path d="M278 49h49m-49 9h41m-41 9h28" stroke="#ed8475" strokeWidth="1.7"/><rect x="17" y="98" width="77" height="49" rx="4" fill="#fff" stroke="#e3e8e5" transform="rotate(4 17 98)"/><rect x="29" y="110" width="12" height="12" rx="2" fill="#e6f0f7"/><rect x="46" y="110" width="12" height="12" rx="2" fill="#f8e1dc"/><path d="M29 130h50" stroke="#cbd6d1" strokeWidth="2"/><rect x="266" y="98" width="77" height="49" rx="4" fill="#fff" stroke="#e3e8e5" transform="rotate(-4 266 98)"/><path d="m278 133 11-15 10 8 14-19 17 12" stroke="#5db8b1" strokeWidth="2"/></g>
       <g><circle cx="180" cy="153" r="38" fill="#173440"/><circle cx="180" cy="153" r="44" fill="none" stroke="#dbe5e0"/><text x="180" y="164" textAnchor="middle" fill="#fff" fontFamily="Georgia,serif" fontSize="36">M</text><text x="180" y="208" textAnchor="middle" fill="#61756d" fontFamily="Arial,sans-serif" fontSize="7" letterSpacing="1.5">METHODRIDGE</text></g>
       <g fontFamily="Arial,sans-serif" fill="#173440" fontSize="9" fontWeight="600"><rect x="31" y="247" width="298" height="37" rx="4" fill="#fff" stroke="#e4e9e6"/><rect x="40" y="255" width="20" height="20" rx="3" fill="#e8f1f8"/><path d="M44 259h12v12H44zm0 4h12m-8 0v8m4-8v8" fill="none" stroke="#72a8d7"/><text x="71" y="270">Spreadsheets &amp; Data</text><circle cx="315" cy="265" r="3" fill="#72a8d7"/>
@@ -70,64 +69,80 @@ function ConsultationLink({ className = "button button-primary" }: { className?:
   return <a className={className} href="#contact">Discuss your project <Arrow /></a>;
 }
 
+function SectionLinks() {
+  return (
+    <>
+      <a href="#services">Services</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </>
+  );
+}
+
 export default function Home() {
   return (
-    <main id="top">
+    <>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <header className="site-header">
         <div className="shell nav-wrap">
           <Wordmark />
           <nav aria-label="Main navigation" className="main-nav">
-            <a href="#services">Services</a><a href="#how-it-works">How It Works</a><a href="#about">About</a><a href="#contact">Contact</a>
+            <SectionLinks />
           </nav>
           <ConsultationLink className="button button-primary header-cta" />
-          <details className="mobile-navigation">
-            <summary aria-label="Toggle navigation"><span /><span /><span /></summary>
-            <nav aria-label="Mobile navigation"><a href="#services">Services</a><a href="#how-it-works">How It Works</a><a href="#about">About</a><a href="#contact">Contact</a><ConsultationLink /></nav>
-          </details>
+          <MobileNavigation>
+            <SectionLinks />
+            <ConsultationLink />
+          </MobileNavigation>
         </div>
       </header>
 
-      <section className="hero shell" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <p className="eyebrow"><span /> BUSINESS OPERATIONS &amp; TECHNOLOGY SUPPORT</p>
-          <h1 id="hero-title">Less busywork.<br /><em>Better business</em><br />operations.</h1>
-          <p className="hero-description">We organize spreadsheets, documents, projects and everyday technology so you can focus on running your business.</p>
-          <div className="hero-actions"><ConsultationLink /><a className="text-cta" href="#services">Explore our services <Arrow /></a></div>
-        </div>
-        <div className="hero-art"><HeroIllustration /></div>
-      </section>
+      <main id="main-content" tabIndex={-1}>
+        <section className="hero shell" aria-labelledby="hero-title">
+          <div className="hero-copy">
+            <p className="eyebrow"><span /> BUSINESS OPERATIONS &amp; TECHNOLOGY SUPPORT</p>
+            <h1 id="hero-title">Less busywork.<br /><em>Better business</em><br />operations.</h1>
+            <p className="hero-description">We organize spreadsheets, documents, projects and everyday technology so you can focus on running your business.</p>
+            <div className="hero-actions"><ConsultationLink /><a className="text-cta" href="#services">Explore our services <Arrow /></a></div>
+          </div>
+          <div className="hero-art" role="img" aria-label="Methodridge turns scattered information into organized spreadsheets, documents, project tools, and workflows.">
+            <HeroIllustration />
+          </div>
+        </section>
 
-      <section className="services-section" id="services" aria-labelledby="services-title">
-        <div className="shell">
-          <div className="section-heading"><p className="eyebrow"><span /> METHODRIDGE SERVICES</p><h2 id="services-title">The work behind <em>better work.</em></h2></div>
-          <div className="service-grid">{services.map((service) => <article className={`service-item accent-${service.accent}`} key={service.number}>
-            <div className="service-icon"><ServiceIcon name={service.icon} /></div><h3>{service.title}</h3><p>{service.description}</p>
-          </article>)}</div>
-        </div>
-      </section>
+        <section className="services-section" id="services" aria-labelledby="services-title" tabIndex={-1}>
+          <div className="shell">
+            <div className="section-heading"><p className="eyebrow"><span /> METHODRIDGE SERVICES</p><h2 id="services-title">The work behind <em>better work.</em></h2></div>
+            <div className="service-grid">{services.map((service) => <article className={`service-item accent-${service.accent}`} key={service.number}>
+              <div className="service-icon"><ServiceIcon name={service.icon} /></div><h3>{service.title}</h3><p>{service.description}</p>
+            </article>)}</div>
+          </div>
+        </section>
 
-      <section className="approach-section" id="how-it-works" aria-labelledby="approach-title"><div className="shell approach-layout">
-        <div className="approach-heading"><p className="eyebrow"><span /> HOW IT WORKS</p><h2 id="approach-title">A clear path from<br /><em>first conversation to done.</em></h2><p>Simple, collaborative, and shaped around what your business needs right now.</p></div>
-        <div className="steps"><article className="step"><span>01</span><div><h3>Tell us what you need</h3><p>Share what’s taking too much time, causing friction, or needs a more organized approach.</p></div></article><article className="step"><span>02</span><div><h3>Receive a clear plan</h3><p>We’ll talk through the scope, agree on a practical next step, and provide a straightforward quote.</p></div></article><article className="step"><span>03</span><div><h3>Get it done</h3><p>We get to work, keep you in the loop, and deliver something useful that fits how you operate.</p></div></article></div>
-      </div></section>
+        <section className="approach-section" id="how-it-works" aria-labelledby="approach-title" tabIndex={-1}><div className="shell approach-layout">
+          <div className="approach-heading"><p className="eyebrow"><span /> HOW IT WORKS</p><h2 id="approach-title">A clear path from<br /><em>first conversation to done.</em></h2><p>Simple, collaborative, and shaped around what your business needs right now.</p></div>
+          <div className="steps"><article className="step"><span>01</span><div><h3>Tell us what you need</h3><p>Share what’s taking too much time, causing friction, or needs a more organized approach.</p></div></article><article className="step"><span>02</span><div><h3>Receive a clear plan</h3><p>We’ll talk through the scope, agree on a practical next step, and provide a straightforward quote.</p></div></article><article className="step"><span>03</span><div><h3>Get it done</h3><p>We get to work, keep you in the loop, and deliver something useful that fits how you operate.</p></div></article></div>
+        </div></section>
 
-      <section className="about-section section-space" id="about" aria-labelledby="about-title"><div className="shell about-layout">
-        <div className="about-art" aria-hidden="true"><span>MR</span><div><i /><i /><i /></div><small>CLARITY IN THE DETAILS</small></div>
-        <div className="about-copy"><p className="eyebrow"><span /> ABOUT METHODRIDGE</p><h2 id="about-title">A steady hand for<br /><em>the work behind your work.</em></h2><p>Methodridge is a small, specialized services business with a technical foundation and a practical point of view. We help independent professionals and small teams bring more order to the information, tools, and processes they rely on every day.</p><p>Our approach is attentive and straightforward: understand what’s getting in the way, find a sensible solution, and follow through with care.</p><a className="text-cta inline-cta" href="#how-it-works">How we work <Arrow /></a></div>
-      </div></section>
+        <section className="about-section section-space" id="about" aria-labelledby="about-title" tabIndex={-1}><div className="shell about-layout">
+          <div className="about-art" aria-hidden="true"><span>MR</span><div><i /><i /><i /></div><small>CLARITY IN THE DETAILS</small></div>
+          <div className="about-copy"><p className="eyebrow"><span /> ABOUT METHODRIDGE</p><h2 id="about-title">A steady hand for<br /><em>the work behind your work.</em></h2><p>Methodridge is a small, specialized services business with a technical foundation and a practical point of view. We help independent professionals and small teams bring more order to the information, tools, and processes they rely on every day.</p><p>Our approach is attentive and straightforward: understand what’s getting in the way, find a sensible solution, and follow through with care.</p><a className="text-cta inline-cta" href="#how-it-works">How we work <Arrow /></a></div>
+        </div></section>
 
-      <section className="pricing-section section-space" id="pricing" aria-labelledby="pricing-title"><div className="shell pricing-layout">
-        <div className="pricing-heading"><p className="eyebrow"><span /> STARTING PRICES</p><h2 id="pricing-title">Clear scope.<br /><em>Clear expectations.</em></h2><p>Every business is a little different. These starting prices help you get a feel for the investment; we’ll confirm a quote once we understand the details.</p><ConsultationLink /></div>
-        <div className="price-list">{pricing.map((item, index) => <div className="price-row" key={item.name}><span className="price-number">0{index + 1}</span><span className="price-name">{item.name}</span><span className="price-value">{item.price}</span><span className="price-note">{item.note}</span></div>)}<p className="price-footnote">Final pricing depends on project scope, complexity, and timing. Monthly support includes up to eight hours of agreed-upon services.</p></div>
-      </div></section>
+        <section className="pricing-section section-space" id="pricing" aria-labelledby="pricing-title"><div className="shell pricing-layout">
+          <div className="pricing-heading"><p className="eyebrow"><span /> STARTING PRICES</p><h2 id="pricing-title">Clear scope.<br /><em>Clear expectations.</em></h2><p>Every business is a little different. These starting prices help you get a feel for the investment; we’ll confirm a quote once we understand the details.</p><ConsultationLink /></div>
+          <div className="price-list">{pricing.map((item, index) => <div className="price-row" key={item.name}><span className="price-number">0{index + 1}</span><span className="price-name">{item.name}</span><span className="price-value">{item.price}</span><span className="price-note">{item.note}</span></div>)}<p className="price-footnote">Final pricing depends on project scope, complexity, and timing. Monthly support includes up to eight hours of agreed-upon services.</p></div>
+        </div></section>
 
-      <section className="faq-section section-space" aria-labelledby="faq-title"><div className="shell faq-layout"><div className="faq-heading"><p className="eyebrow"><span /> GOOD TO KNOW</p><h2 id="faq-title">A few things<br /><em>you might be wondering.</em></h2><p>Have another question? We’re happy to talk it through.</p><a className="text-cta inline-cta" href="#contact">Get in touch <Arrow /></a></div>
-        <div className="faq-list"><details><summary>What kinds of businesses do you work with?<span /></summary><p>We work with small businesses, independent professionals, consultants, contractors, and service-based teams looking for practical operational or technical support.</p></details><details><summary>Do you work remotely?<span /></summary><p>Yes. Work is delivered remotely, with communication and file sharing arranged around the tools that work best for your business.</p></details><details><summary>Can I hire you for one project or ongoing support?<span /></summary><p>Both are available. We can take on a clearly scoped one-time project or agree on ongoing monthly support for a set number of hours.</p></details><details><summary>How does project pricing work?<span /></summary><p>Prices shown are starting points. After we understand the requirements, we’ll confirm the scope, timing, and quote before work begins.</p></details><details><summary>What happens after I get in touch?<span /></summary><p>We’ll review your inquiry and follow up to learn more about what you need. From there, we’ll recommend a sensible next step and outline the work clearly.</p></details></div>
-      </div></section>
+        <section className="faq-section section-space" aria-labelledby="faq-title"><div className="shell faq-layout"><div className="faq-heading"><p className="eyebrow"><span /> GOOD TO KNOW</p><h2 id="faq-title">A few things<br /><em>you might be wondering.</em></h2><p>Have another question? We’re happy to talk it through.</p><a className="text-cta inline-cta" href="#contact">Get in touch <Arrow /></a></div>
+          <div className="faq-list"><details><summary>What kinds of businesses do you work with?<span /></summary><p>We work with small businesses, independent professionals, consultants, contractors, and service-based teams looking for practical operational or technical support.</p></details><details><summary>Do you work remotely?<span /></summary><p>Yes. Work is delivered remotely, with communication and file sharing arranged around the tools that work best for your business.</p></details><details><summary>Can I hire you for one project or ongoing support?<span /></summary><p>Both are available. We can take on a clearly scoped one-time project or agree on ongoing monthly support for a set number of hours.</p></details><details><summary>How does project pricing work?<span /></summary><p>Prices shown are starting points. After we understand the requirements, we’ll confirm the scope, timing, and quote before work begins.</p></details><details><summary>What happens after I get in touch?<span /></summary><p>We’ll review your inquiry and follow up to learn more about what you need. From there, we’ll recommend a sensible next step and outline the work clearly.</p></details></div>
+        </div></section>
 
-      <section className="contact-section" id="contact" aria-labelledby="contact-title"><div className="shell contact-layout"><div className="contact-copy"><p className="eyebrow"><span /> START A CONVERSATION</p><h2 id="contact-title">Tell us what’s<br /><em>on your list.</em></h2><p>A question, a project, or a process that could use a second look. Start with a little context and we’ll take it from there.</p></div><div className="contact-card"><span className="contact-kicker">DISCUSS YOUR PROJECT</span><h3>What would make work easier?</h3>{site.emailConfigured ? <><p>Send a note with a little about your business and what you’d like help with.</p><a className="button button-primary contact-email" href={`mailto:${site.email}?subject=Methodridge%20project%20inquiry`}>Email {site.email} <Arrow /></a></> : <><p>Our inquiry email is being set up. The address below is planned but not yet active.</p><div className="pending-email"><span>{site.email}</span><span><i /> PENDING</span></div><p className="contact-note">Please check back soon to request a consultation.</p></>}</div></div></section>
+        <section className="contact-section" id="contact" aria-labelledby="contact-title" tabIndex={-1}><div className="shell contact-layout"><div className="contact-copy"><p className="eyebrow"><span /> START A CONVERSATION</p><h2 id="contact-title">Tell us what’s<br /><em>on your list.</em></h2><p>A question, a project, or a process that could use a second look. Start with a little context and we’ll take it from there.</p></div><div className="contact-card"><span className="contact-kicker">DISCUSS YOUR PROJECT</span><h3>What would make work easier?</h3>{site.emailConfigured ? <><p>Send a note with a little about your business and what you’d like help with.</p><a className="button button-primary contact-email" href={`mailto:${site.email}?subject=Methodridge%20project%20inquiry`}>Email {site.email} <Arrow /></a></> : <><p>Our inquiry email is being set up. The address below is planned but not yet active.</p><div className="pending-email"><span>{site.email}</span><span><i /> PENDING</span></div><p className="contact-note">Please check back soon to request a consultation.</p></>}</div></div></section>
+      </main>
 
       <footer className="site-footer"><div className="shell"><div className="footer-main"><div><Wordmark /><p className="footer-business">Business Operations &amp; Technology</p><p className="footer-tagline">{site.tagline}</p></div><div className="footer-nav"><span>EXPLORE</span><a href="#services">Services</a><a href="#how-it-works">How It Works</a><a href="#about">About</a><a href="#pricing">Starting prices</a></div><div className="footer-nav"><span>GET IN TOUCH</span><a href="#contact">Discuss your project</a><span className="footer-email">{site.email}<small>Pending setup</small></span></div></div><div className="footer-bottom"><span>© {site.copyrightYear} Methodridge. All rights reserved.</span><span>Helping Small Businesses Work Smarter.</span></div></div></footer>
-    </main>
+    </>
   );
 }

@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Methodridge
 
-## Getting Started
+Methodridge is a single-page Next.js App Router site for a quote-based business operations and technology service. The homepage is in `src/app/page.tsx`, and service and pricing content is in `src/lib/site.ts`.
 
-First, run the development server:
+## Local development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+Use Node.js 20.9 or later and the pnpm version pinned in `package.json`. The existing `next/font/google` integration needs network access to download font assets during a fresh build. Browsers receive the self-hosted assets.
+
+```sh
+pnpm install --frozen-lockfile
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Validate a clean checkout
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+pnpm install --frozen-lockfile
+pnpm exec playwright install chromium webkit
+pnpm validate
+```
 
-## Learn More
+On a Linux runner without browser system libraries, use `pnpm exec playwright install --with-deps chromium webkit` in the runner setup.
 
-To learn more about Next.js, take a look at the following resources:
+`pnpm validate` runs lint, generates Next.js route types before strict TypeScript checking, builds the production site, and runs the browser tests. The tests start and stop a local production server on port 32123. After a build, run just the browser tests with `pnpm test`, or use `pnpm test --project chromium` for a single engine.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Launch status
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Commercial launch is blocked until the approved, monitored contact channel passes an external inquiry and reply test. See the [engineering roadmap](docs/engineering/remediation-roadmap.md) for release gates and outstanding approvals.
