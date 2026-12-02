@@ -8,6 +8,7 @@ export default defineConfig({
     baseURL: url,
     viewport: { width: 1280, height: 844 },
     reducedMotion: "reduce",
+    trace: "retain-on-failure",
   },
   projects: [
     { name: "chromium", use: { browserName: "chromium" } },
