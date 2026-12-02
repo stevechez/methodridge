@@ -4,6 +4,33 @@ The baseline was reviewed on `design-system-v2` at `224c36d`, including the work
 
 **Commercial launch is blocked.** The configured inquiry address is pending. The launch owner must approve a monitored channel and verify receipt and reply end to end before making it actionable or publishing the site commercially.
 
+## Work package 02
+
+Work started from clean local and remote `main` at `8589780`. That commit already contains the accessibility, mobile navigation, semantic HTML, and clean-checkout improvements. This package updates tooling and adds CI. The homepage, visual design, commercial copy, prices, and pending contact configuration are preserved.
+
+### Tooling security
+
+| Check | Before | After |
+| --- | --- | --- |
+| `cross-spawn` resolved by ESLint 9.39.5 | 7.0.6 | 7.1.0 |
+| `pnpm audit --json` | One critical advisory, GHSA-ghv9-86vm-4v8m | Zero reported advisories |
+| `pnpm audit --prod --json` | Zero reported advisories | Zero reported advisories |
+
+The maintainer lists `7.0.0` through `7.0.6` as affected on Windows when unsafe arguments reach certain batch-file invocations. Version `7.1.0` is the patched 7.x release and satisfies ESLint’s existing range. `pnpm why cross-spawn` traced the affected lockfile entry to development tooling through ESLint. `pnpm why --prod cross-spawn` returned no path, and the homepage and server build traces contained no `cross-spawn` references. Audits describe the declared dependency graph at the time of execution. [Maintainer advisory](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m)
+
+The [workspace override](../../pnpm-workspace.yaml) targets the ESLint dependency edge only. `pnpm install --lockfile-only --no-frozen-lockfile` with pnpm `12.16.1` regenerated the [lockfile](../../pnpm-lock.yaml), and inspection confirmed that the other resolutions stayed the same.
+
+### CI and acceptance results
+
+The [Validate workflow](../../.github/workflows/validate.yml) runs on pull requests and pushes to `main`. It uses Ubuntu 24.04, Node.js 24 LTS, and the pnpm version declared in `package.json`. It installs with the frozen lockfile and runs the existing lint, typecheck, build, and test scripts. The workflow installs Chromium, WebKit, and their Linux system libraries. Individual steps provide logs and Playwright retains traces from failed tests for artifact upload. The pull request’s Checks tab records the hosted result.
+
+| Validation | Executed result |
+| --- | --- |
+| `pnpm install --frozen-lockfile` in a fresh local copy | Passed with pnpm `12.16.1` |
+| `pnpm validate` in that copy | ESLint passed with zero warnings, route generation and strict TypeScript passed, and Next.js 16.4.6 built successfully. All 16 Chromium and WebKit regressions passed against `next start`. |
+| Baseline and patched production build comparison | Both builds prerendered `/` as a complete static response. The rendered homepage body matched byte for byte after removing framework scripts. Full-page Chromium screenshots matched exactly at 390px and 1280px. Browser regressions covered keyboard focus, landmarks, contrast, and mobile navigation. |
+| Pending contact in both production builds | The contact card and footer showed their pending messages. All 23 rendered links pointed to existing in-page anchors. The page exposed zero forms and zero actionable inquiry links. |
+
 ## Findings and acceptance criteria
 
 | Priority | Verified finding | Implementation dependencies | Acceptance and validation |
@@ -42,5 +69,6 @@ The comparison used the production artifacts and both Chromium and WebKit. Axe r
 ## External decisions and deferred work
 
 - **Approval required** for the inquiry channel, corporate identity assets, public domain and indexing policy, deployment configuration and provider, and any commercial terms or service copy changes.
-- **This implementation** covers accessibility, mobile navigation, landmarks, and clean-checkout validation. The mailbox and the launch gate remain pending verification.
-- **Deferred** are the development dependency refresh, hosting and header work, canonical and social assets, illustration payload optimization, font cleanup, caching changes, service and pricing cleanup, and CI-provider wiring. These can be reviewed independently. A CMS, checkout, customer accounts, and a custom inquiry backend are outside the current quote-based site requirements.
+- **Completed** are accessibility, mobile navigation, landmarks, clean-checkout validation, the ESLint dependency fix, and GitHub Actions workflow implementation.
+- **Deferred** are hosting and header work, canonical and social assets, illustration payload optimization, font cleanup, caching changes, and service, pricing, and positioning updates. These can be reviewed independently. A CMS, checkout, customer accounts, and a custom inquiry backend are outside the current quote-based site requirements.
+- **Recommended next package** is the contact launch gate, pending founder approval of the monitored channel. Verify external delivery and reply, then use the same verified state in the contact card and footer and update the production smoke test. Domain and deployment decisions remain separate approvals.
